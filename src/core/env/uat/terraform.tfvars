@@ -43,6 +43,10 @@ storage_sa_rule_ips = [
   "18.159.227.69",
   "18.192.147.151",
   "3.126.198.129",
+  "63.184.191.90", # dl
+  "63.184.95.69",  # dl
+  "63.189.21.104", # dl
+
   "93.42.64.143" # unknown ip
 ]
 
@@ -64,6 +68,10 @@ storage_dls_rule_ips = [
   "18.159.227.69",  # dl
   "18.192.147.151", # dl
   "3.126.198.129",  # dl
+
+  "63.184.191.90", # dl
+  "63.184.95.69",  # dl
+  "63.189.21.104", # dl
 ]
 
 crm_storage_id = "/subscriptions/57cfa745-48f4-4ad8-91ab-fb63aebc57ec/resourceGroups/crm-u-data-rg/providers/Microsoft.Storage/storageAccounts/crmudatast"
