@@ -32,7 +32,21 @@ resource "azurerm_mssql_database" "this" {
   read_scale           = var.sql_database_read_scale
   zone_redundant       = false
   storage_account_type = "Zone"
-  tags                 = var.tags
+
+  short_term_retention_policy {
+    retention_days = var.sql_database_backup_retention_days
+  }
+
+  dynamic "long_term_retention_policy" {
+    for_each = var.sql_database_ltr_monthly_retention != null || var.sql_database_ltr_yearly_retention != null ? [1] : []
+    content {
+      monthly_retention = var.sql_database_ltr_monthly_retention
+      yearly_retention  = var.sql_database_ltr_yearly_retention
+      week_of_year      = var.sql_database_ltr_yearly_retention != null ? var.sql_database_ltr_week_of_year : null
+    }
+  }
+
+  tags = var.tags
 
   lifecycle {
     prevent_destroy = true
