@@ -1,5 +1,7 @@
 
 resource "azurerm_cognitive_account" "app_ls" {
+  count = var.language_service_enabled ? 1 : 0
+
   name                          = "${local.project}-app-ls"
   custom_subdomain_name         = "${local.project}-app-ls"
   location                      = data.azurerm_resource_group.app.location
@@ -15,20 +17,24 @@ resource "azurerm_cognitive_account" "app_ls" {
 }
 
 resource "azurerm_role_assignment" "app_api_cognitiveservices_user" {
-  scope                = azurerm_cognitive_account.app_ls.id
+  count = var.language_service_enabled ? 1 : 0
+
+  scope                = azurerm_cognitive_account.app_ls[0].id
   role_definition_name = "Cognitive Services User"
   principal_id         = module.app_api.principal_id
 }
 
 resource "azurerm_private_endpoint" "app_ls" {
-  name                = format("%s-endpoint", azurerm_cognitive_account.app_ls.name)
+  count = var.language_service_enabled ? 1 : 0
+
+  name                = format("%s-endpoint", azurerm_cognitive_account.app_ls[0].name)
   location            = data.azurerm_resource_group.app.location
   resource_group_name = data.azurerm_resource_group.app.name
   subnet_id           = data.azurerm_subnet.private_endpoint.id
 
   private_service_connection {
-    name                           = format("%s-endpoint", azurerm_cognitive_account.app_ls.name)
-    private_connection_resource_id = azurerm_cognitive_account.app_ls.id
+    name                           = format("%s-endpoint", azurerm_cognitive_account.app_ls[0].name)
+    private_connection_resource_id = azurerm_cognitive_account.app_ls[0].id
     is_manual_connection           = false
     subresource_names              = ["account"]
   }

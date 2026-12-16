@@ -249,7 +249,7 @@ variable "syn_spark_version" {
 variable "law_sku" {
   type        = string
   description = "the name of the log analytics workspace sku"
-  default     = "PerGB2018"
+  default     = "LACluster"
 }
 
 variable "law_retention_in_days" {
@@ -307,3 +307,11 @@ variable "send_api_url" {
   description = "Base URL of the SEND API"
 }
 
+#
+# language service
+#
+variable "language_service_enabled" {
+  type        = bool
+  description = "Feature flag for language service"
+  default     = false
+}
