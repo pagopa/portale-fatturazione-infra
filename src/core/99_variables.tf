@@ -249,7 +249,7 @@ variable "syn_spark_version" {
 variable "law_sku" {
   type        = string
   description = "the name of the log analytics workspace sku"
-  default     = "PerGB2018"
+  default     = "LACluster"
 }
 
 variable "law_retention_in_days" {
