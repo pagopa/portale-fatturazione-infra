@@ -210,6 +210,30 @@ variable "sql_database_read_scale" {
   default     = false
 }
 
+variable "sql_database_backup_retention_days" {
+  type        = number
+  description = "point-in-time restore (daily backups) retention in days"
+  default     = 15
+}
+
+variable "sql_database_ltr_monthly_retention" {
+  type        = string
+  description = "long term retention of monthly backups, in ISO 8601 format. null to disable"
+  default     = "P3M"
+}
+
+variable "sql_database_ltr_yearly_retention" {
+  type        = string
+  description = "long term retention of yearly backups, in ISO 8601 format. null to disable"
+  default     = "P2Y"
+}
+
+variable "sql_database_ltr_week_of_year" {
+  type        = number
+  description = "the week of year to take the yearly backup"
+  default     = 1
+}
+
 #
 # synapse
 #

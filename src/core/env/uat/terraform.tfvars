@@ -36,6 +36,10 @@ app_plan_sku_name = "P0v3"
 sql_database_sku_name    = "HS_S_Gen5_4"
 sql_database_max_size_gb = null # hyperscale
 
+sql_database_backup_retention_days = 7
+sql_database_ltr_monthly_retention = null
+sql_database_ltr_yearly_retention  = null
+
 #
 # storage
 #
@@ -68,10 +72,9 @@ storage_dls_rule_ips = [
   "18.159.227.69",  # dl
   "18.192.147.151", # dl
   "3.126.198.129",  # dl
-
-  "63.184.191.90", # dl
-  "63.184.95.69",  # dl
-  "63.189.21.104", # dl
+  "63.184.191.90",  # dl
+  "63.184.95.69",   # dl
+  "63.189.21.104",  # dl
 ]
 
 crm_storage_id = "/subscriptions/57cfa745-48f4-4ad8-91ab-fb63aebc57ec/resourceGroups/crm-u-data-rg/providers/Microsoft.Storage/storageAccounts/crmudatast"

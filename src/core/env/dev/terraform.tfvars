@@ -38,6 +38,10 @@ app_staging_slot_enabled        = false
 #
 sql_database_sku_name = "S2"
 
+sql_database_backup_retention_days = 3
+sql_database_ltr_monthly_retention = null
+sql_database_ltr_yearly_retention  = null
+
 #
 # storage
 #
