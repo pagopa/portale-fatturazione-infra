@@ -307,3 +307,11 @@ variable "send_api_url" {
   description = "Base URL of the SEND API"
 }
 
+#
+# language service
+#
+variable "language_service_enabled" {
+  type        = bool
+  description = "Feature flag for language service"
+  default     = false
+}

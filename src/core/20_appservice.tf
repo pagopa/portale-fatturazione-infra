@@ -71,7 +71,7 @@ locals {
       # TODO use managed identity
       AzureFunctionAppKey = "@Microsoft.KeyVault(VaultName=${data.azurerm_key_vault.app.name};SecretName=synapse-sendemail-fnkey)"
 
-      LANGUAGE_ENDPOINT = azurerm_cognitive_account.app_ls.endpoint
+      LANGUAGE_ENDPOINT = var.language_service_enabled ? azurerm_cognitive_account.app_ls[0].endpoint : ""
     }
   }
 }
