@@ -175,11 +175,11 @@ resource "azurerm_linux_function_app" "api" {
   lifecycle {
     ignore_changes = [
       virtual_network_subnet_id,
-      site_config[0].application_stack[0].docker[0],
+      site_config[0].application_stack[0].docker[0].image_tag,
       tags["hidden-link: /app-insights-conn-string"],
       tags["hidden-link: /app-insights-instrumentation-key"],
       tags["hidden-link: /app-insights-resource-id"],
-      app_settings, # TODO: temp
+      app_settings, # managed directly by devs
     ]
   }
 }
@@ -381,7 +381,7 @@ resource "azurerm_linux_function_app" "integration" {
     application_stack {
       docker {
         image_name   = "pagopa/portale-fatturazione-integration"
-        image_tag    = "v2.32.6-betaf7" // ignored, will be mangaed from ci/cd pipeline
+        image_tag    = "latest" // ignored, will be mangaed from ci/cd pipeline
         registry_url = "https://ghcr.io"
       }
     }
@@ -415,11 +415,11 @@ resource "azurerm_linux_function_app" "integration" {
   lifecycle {
     ignore_changes = [
       virtual_network_subnet_id,
-      site_config[0].application_stack,
-      // site_config[0].application_stack[0].docker[0].image_tag,
+      site_config[0].application_stack[0].docker[0].image_tag,
       tags["hidden-link: /app-insights-conn-string"],
       tags["hidden-link: /app-insights-instrumentation-key"],
       tags["hidden-link: /app-insights-resource-id"],
+      app_settings, # managed directly by devs
     ]
   }
 }
@@ -502,8 +502,8 @@ resource "azurerm_linux_function_app_slot" "integration_staging" {
     application_stack {
       docker {
         image_name   = "pagopa/portale-fatturazione-integration"
-        image_tag    = "v2.32.6-betaf7" // ignored, will be mangaed from ci/cd pipeline
-        registry_url = "https://ghcr.io"
+        image_tag    = "latest"  // ignored, will be mangaed from ci/cd pipeline
+        registry_url = "ghcr.io" // no scheme: the slot resource copies it verbatim into linuxFxVersion (https://github.com/hashicorp/terraform-provider-azurerm/issues/33218)
       }
     }
 
@@ -534,6 +534,7 @@ resource "azurerm_linux_function_app_slot" "integration_staging" {
       tags["hidden-link: /app-insights-conn-string"],
       tags["hidden-link: /app-insights-instrumentation-key"],
       tags["hidden-link: /app-insights-resource-id"],
+      app_settings, # managed directly by devs
     ]
   }
 }
