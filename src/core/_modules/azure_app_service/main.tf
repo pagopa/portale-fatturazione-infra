@@ -78,6 +78,7 @@ resource "azurerm_linux_web_app" "this" {
       tags["hidden-link: /app-insights-conn-string"],
       tags["hidden-link: /app-insights-instrumentation-key"],
       tags["hidden-link: /app-insights-resource-id"],
+      app_settings, # managed directly by devs
     ]
   }
 }
@@ -175,6 +176,7 @@ resource "azurerm_linux_web_app_slot" "staging" {
       tags["hidden-link: /app-insights-conn-string"],
       tags["hidden-link: /app-insights-instrumentation-key"],
       tags["hidden-link: /app-insights-resource-id"],
+      app_settings, # managed directly by devs
     ]
   }
 }
