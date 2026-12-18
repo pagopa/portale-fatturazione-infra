@@ -67,7 +67,7 @@ locals {
       StorageNotificheAccountKey        = "@Microsoft.KeyVault(VaultName=${data.azurerm_key_vault.app.name};SecretName=PublicStorageKey)"
       StorageNotificheBlobContainerName = "notifiche"
       StorageNotificheCustomDNS         = "https://${local.fqdn_storage}",
-      AzureFunctionNotificheUri         = "https://${azurerm_linux_function_app.api.default_hostname}/api/RichiestaNotificheHandler"
+      AzureFunctionNotificheUri         = "https://${module.api_func.default_hostname}/api/RichiestaNotificheHandler"
       # TODO use managed identity
       AzureFunctionAppKey = "@Microsoft.KeyVault(VaultName=${data.azurerm_key_vault.app.name};SecretName=synapse-sendemail-fnkey)"
 

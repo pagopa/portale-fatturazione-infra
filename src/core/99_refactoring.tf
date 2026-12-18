@@ -91,3 +91,134 @@ moved {
   to   = module.app_api.azurerm_private_endpoint.staging[0]
 }
 
+# Durable Function Apps and their supporting resources moved into the shared module.
+moved {
+  from = module.api_func_storage
+  to   = module.api_func.module.storage
+}
+
+moved {
+  from = azurerm_private_endpoint.api_func_storage_blob
+  to   = module.api_func.azurerm_private_endpoint.storage["blob"]
+}
+
+moved {
+  from = azurerm_private_endpoint.api_func_storage_queue
+  to   = module.api_func.azurerm_private_endpoint.storage["queue"]
+}
+
+moved {
+  from = azurerm_private_endpoint.api_func_storage_table
+  to   = module.api_func.azurerm_private_endpoint.storage["table"]
+}
+
+moved {
+  from = azurerm_linux_function_app.api
+  to   = module.api_func.azurerm_linux_function_app.this
+}
+
+moved {
+  from = azurerm_role_assignment.api_func_storage_blob_contributor
+  to   = module.api_func.azurerm_role_assignment.app_storage["blob"]
+}
+
+moved {
+  from = azurerm_role_assignment.api_func_storage_queue_contributor
+  to   = module.api_func.azurerm_role_assignment.app_storage["queue"]
+}
+
+moved {
+  from = azurerm_role_assignment.api_func_storage_table_contributor
+  to   = module.api_func.azurerm_role_assignment.app_storage["table"]
+}
+
+moved {
+  from = azurerm_app_service_virtual_network_swift_connection.api_func
+  to   = module.api_func.azurerm_app_service_virtual_network_swift_connection.app[0]
+}
+
+moved {
+  from = azurerm_private_endpoint.api_func
+  to   = module.api_func.azurerm_private_endpoint.app[0]
+}
+
+moved {
+  from = module.integration_func_storage
+  to   = module.integration_func.module.storage
+}
+
+moved {
+  from = azurerm_private_endpoint.integration_func_storage_blob
+  to   = module.integration_func.azurerm_private_endpoint.storage["blob"]
+}
+
+moved {
+  from = azurerm_private_endpoint.integration_func_storage_queue
+  to   = module.integration_func.azurerm_private_endpoint.storage["queue"]
+}
+
+moved {
+  from = azurerm_private_endpoint.integration_func_storage_table
+  to   = module.integration_func.azurerm_private_endpoint.storage["table"]
+}
+
+moved {
+  from = azurerm_linux_function_app.integration
+  to   = module.integration_func.azurerm_linux_function_app.this
+}
+
+moved {
+  from = azurerm_role_assignment.integration_func_storage_blob_contributor
+  to   = module.integration_func.azurerm_role_assignment.app_storage["blob"]
+}
+
+moved {
+  from = azurerm_role_assignment.integration_func_storage_queue_contributor
+  to   = module.integration_func.azurerm_role_assignment.app_storage["queue"]
+}
+
+moved {
+  from = azurerm_role_assignment.integration_func_storage_table_contributor
+  to   = module.integration_func.azurerm_role_assignment.app_storage["table"]
+}
+
+moved {
+  from = azurerm_app_service_virtual_network_swift_connection.integration_func
+  to   = module.integration_func.azurerm_app_service_virtual_network_swift_connection.app[0]
+}
+
+moved {
+  from = azurerm_private_endpoint.integration_func
+  to   = module.integration_func.azurerm_private_endpoint.app[0]
+}
+
+moved {
+  from = azurerm_linux_function_app_slot.integration_staging[0]
+  to   = module.integration_func.azurerm_linux_function_app_slot.staging[0]
+}
+
+moved {
+  from = azurerm_role_assignment.integration_staging_func_storage_blob_contributor[0]
+  to   = module.integration_func.azurerm_role_assignment.staging_storage["blob"]
+}
+
+moved {
+  from = azurerm_role_assignment.integration_staging_func_storage_queue_contributor[0]
+  to   = module.integration_func.azurerm_role_assignment.staging_storage["queue"]
+}
+
+moved {
+  from = azurerm_role_assignment.integration_staging_func_storage_table_contributor[0]
+  to   = module.integration_func.azurerm_role_assignment.staging_storage["table"]
+}
+
+moved {
+  from = azurerm_app_service_slot_virtual_network_swift_connection.integration_func_staging[0]
+  to   = module.integration_func.azurerm_app_service_slot_virtual_network_swift_connection.staging[0]
+}
+
+moved {
+  from = azurerm_private_endpoint.integration_staging_func[0]
+  to   = module.integration_func.azurerm_private_endpoint.staging[0]
+}
+

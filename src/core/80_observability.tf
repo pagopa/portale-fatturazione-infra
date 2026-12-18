@@ -107,7 +107,7 @@ resource "azurerm_monitor_diagnostic_setting" "app_fe" {
 # Send API Function App logs to LAW
 resource "azurerm_monitor_diagnostic_setting" "func_api" {
   name                           = azurerm_log_analytics_workspace.law.name
-  target_resource_id             = azurerm_linux_function_app.api.id
+  target_resource_id             = module.api_func.id
   log_analytics_workspace_id     = azurerm_log_analytics_workspace.law.id
   log_analytics_destination_type = "Dedicated"
 
@@ -124,7 +124,7 @@ resource "azurerm_monitor_diagnostic_setting" "func_api" {
 # Send integration Function App logs to LAW
 resource "azurerm_monitor_diagnostic_setting" "func_integration" {
   name                           = azurerm_log_analytics_workspace.law.name
-  target_resource_id             = azurerm_linux_function_app.integration.id
+  target_resource_id             = module.integration_func.id
   log_analytics_workspace_id     = azurerm_log_analytics_workspace.law.id
   log_analytics_destination_type = "Dedicated"
 

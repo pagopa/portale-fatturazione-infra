@@ -76,9 +76,8 @@ syn_spark_version = "3.5"
 #
 # feature flags
 #
-function_app_integration_enabled = true
-alert_sdi_code_enabled           = false
-grafana_enabled                  = false
+alert_sdi_code_enabled = false
+grafana_enabled        = false
 
 #
 # integration

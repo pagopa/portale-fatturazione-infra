@@ -369,8 +369,8 @@ resource "azurerm_synapse_managed_private_endpoint" "kv" {
 # access to api func
 
 data "azurerm_function_app_host_keys" "api_func" {
-  name                = azurerm_linux_function_app.api.name
-  resource_group_name = azurerm_linux_function_app.api.resource_group_name
+  name                = module.api_func.name
+  resource_group_name = data.azurerm_resource_group.app.name
 }
 
 resource "azurerm_synapse_linked_service" "api_func" {
@@ -379,7 +379,7 @@ resource "azurerm_synapse_linked_service" "api_func" {
   type                 = "AzureFunction"
   type_properties_json = <<JSON
   {
-    "functionAppUrl": "https://${azurerm_linux_function_app.api.default_hostname}",
+    "functionAppUrl": "https://${module.api_func.default_hostname}",
     "functionKey":
       {
         "type": "SecureString",
@@ -400,12 +400,12 @@ resource "azurerm_synapse_linked_service" "api_func" {
 resource "azurerm_synapse_managed_private_endpoint" "api_func" {
   name                 = format("%s-api-func-endpoint", azurerm_synapse_workspace.this.name)
   synapse_workspace_id = azurerm_synapse_workspace.this.id
-  target_resource_id   = azurerm_linux_function_app.api.id
+  target_resource_id   = module.api_func.id
   subresource_name     = "sites"
 
   fully_qualified_domain_names = [
-    "${azurerm_linux_function_app.api.name}.azurewebsites.net",
-    "${azurerm_linux_function_app.api.name}.scm.azurewebsites.net",
+    "${module.api_func.name}.azurewebsites.net",
+    "${module.api_func.name}.scm.azurewebsites.net",
   ]
 }
 
