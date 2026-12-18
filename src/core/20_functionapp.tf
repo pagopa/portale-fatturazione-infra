@@ -26,8 +26,7 @@ module "api_func" {
   private_endpoint_subnet_id = data.azurerm_subnet.private_endpoint.id
   private_link_dns_zone_ids  = [local.privatelink_dns_zone_ids.appservice]
 
-  appinsights_instrumentation_key         = azurerm_application_insights.application_insights.instrumentation_key
-  publishing_basic_authentication_enabled = false
+  appinsights_instrumentation_key = azurerm_application_insights.application_insights.instrumentation_key
 
   custom_app_settings = {
     CONNECTION_STRING = "@Microsoft.KeyVault(VaultName=${data.azurerm_key_vault.app.name};SecretName=ConnectionString)"

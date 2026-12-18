@@ -62,12 +62,6 @@ variable "appinsights_instrumentation_key" {
   description = "Application Insights instrumentation key"
 }
 
-variable "publishing_basic_authentication_enabled" {
-  type        = bool
-  description = "Whether to enable FTP and WebDeploy publishing basic auth on the main app; null keeps provider defaults"
-  default     = null
-}
-
 variable "custom_app_settings" {
   type        = map(string)
   description = "Custom app settings shared by the app and staging slot. TaskHubName is managed by the module"

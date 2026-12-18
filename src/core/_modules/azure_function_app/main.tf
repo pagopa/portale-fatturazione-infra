@@ -77,8 +77,8 @@ resource "azurerm_linux_function_app" "this" {
   functions_extension_version   = "~4"
   public_network_access_enabled = false
 
-  ftp_publish_basic_authentication_enabled       = var.publishing_basic_authentication_enabled
-  webdeploy_publish_basic_authentication_enabled = var.publishing_basic_authentication_enabled
+  ftp_publish_basic_authentication_enabled       = false
+  webdeploy_publish_basic_authentication_enabled = false
 
   site_config {
     always_on                = true
@@ -176,6 +176,9 @@ resource "azurerm_linux_function_app_slot" "staging" {
   client_certificate_enabled    = false
   https_only                    = true
   public_network_access_enabled = false
+
+  ftp_publish_basic_authentication_enabled       = false
+  webdeploy_publish_basic_authentication_enabled = false
 
   site_config {
     always_on                = true
