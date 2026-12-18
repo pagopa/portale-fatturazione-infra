@@ -109,10 +109,10 @@ module "agw" {
     # backend for the integration function app
     integration = {
       protocol     = "Https"
-      host         = azurerm_linux_function_app.integration.default_hostname
+      host         = module.integration_func.default_hostname
       port         = 443
       ip_addresses = null # with null value use fqdns
-      fqdns        = [azurerm_linux_function_app.integration.default_hostname]
+      fqdns        = [module.integration_func.default_hostname]
       # probe targeting an ad-hoc health check blob in the public storage
       probe                       = "/"
       probe_name                  = "probe-integration"
