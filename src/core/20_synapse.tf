@@ -51,6 +51,25 @@ resource "azurerm_synapse_spark_pool" "sparkcls01" {
   tags = var.tags
 }
 
+resource "azurerm_synapse_spark_pool" "sparkcls02" {
+  count = var.syn_second_spark_pool_enabled ? 1 : 0
+
+  name                 = "sparkcls02"
+  synapse_workspace_id = azurerm_synapse_workspace.this.id
+  node_size_family     = "MemoryOptimized"
+  node_size            = "Small"
+  spark_version        = var.syn_spark_version
+  cache_size           = 50
+  auto_scale {
+    max_node_count = 6
+    min_node_count = 3
+  }
+  auto_pause {
+    delay_in_minutes = 15
+  }
+  tags = var.tags
+}
+
 # role assignments
 resource "azurerm_role_assignment" "synw_sa_storage_blob_data_contributor" {
   scope                = module.sa_storage.id

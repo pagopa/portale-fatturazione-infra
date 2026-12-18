@@ -243,6 +243,12 @@ variable "syn_spark_version" {
   default     = "3.3"
 }
 
+variable "syn_second_spark_pool_enabled" {
+  type        = bool
+  description = "Feature flag for the second Synapse Spark pool"
+  default     = false
+}
+
 #
 # log analytics workspace
 #
